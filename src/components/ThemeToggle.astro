@@ -1,0 +1,57 @@
+---
+import { Moon, Sun } from "@lucide/astro";
+import type { Translation } from "@/i18n/translations";
+
+type Props = {
+  t: Translation;
+};
+
+const { t } = Astro.props;
+---
+
+<button
+  class="icon-button theme-toggle"
+  type="button"
+  aria-label={t.themeLabel}
+  title={t.themeLabel}
+>
+  <Sun
+    class="theme-icon theme-icon-sun"
+    aria-hidden="true"
+    size={22}
+    stroke-width={1.8}
+  />
+  <Moon
+    class="theme-icon theme-icon-moon"
+    aria-hidden="true"
+    size={22}
+    stroke-width={1.8}
+  />
+</button>
+
+<script>
+  const storageKey = "biosite-theme";
+  const button = document.querySelector<HTMLButtonElement>(".theme-toggle");
+  const root = document.documentElement;
+
+  const getPreferredTheme = () => {
+    const stored = window.localStorage.getItem(storageKey);
+    if (stored === "light" || stored === "dark") return stored;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  };
+
+  const setTheme = (theme: "light" | "dark") => {
+    root.dataset.theme = theme;
+    button?.setAttribute("aria-pressed", String(theme === "dark"));
+  };
+
+  setTheme(getPreferredTheme());
+
+  button?.addEventListener("click", () => {
+    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+    window.localStorage.setItem(storageKey, nextTheme);
+    setTheme(nextTheme);
+  });
+</script>

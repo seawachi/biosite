@@ -1,0 +1,47 @@
+---
+import GlowGrid from "@/components/GlowGrid.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import type { Translation } from "@/i18n/translations";
+import "@/styles/global.css";
+
+type Props = {
+  t: Translation;
+};
+
+const { t } = Astro.props;
+---
+
+<!doctype html>
+<html lang={t.lang} dir={t.dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={t.description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{t.title}</title>
+    <script is:inline>
+      (() => {
+        const key = "biosite-theme";
+        const stored = localStorage.getItem(key);
+        const theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <GlowGrid />
+    <header class="site-header" aria-label="Site controls">
+      <a class="language-link" href={t.switchHref} aria-label={t.switchLabel}
+        >{t.switchText}</a
+      >
+      <ThemeToggle t={t} />
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

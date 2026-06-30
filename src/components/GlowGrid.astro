@@ -1,0 +1,54 @@
+<div class="glow-grid" aria-hidden="true">
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+  <div class="grid-layer"></div>
+  <div class="cursor-glow"></div>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const coarsePointer = window.matchMedia("(pointer: coarse)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let currentX = window.innerWidth / 2;
+  let currentY = window.innerHeight / 2;
+
+  const setPointer = (x: number, y: number) => {
+    root.style.setProperty("--pointer-x", `${x}px`);
+    root.style.setProperty("--pointer-y", `${y}px`);
+  };
+
+  setPointer(currentX, currentY);
+
+  const handlePointerMove = (event: PointerEvent) => {
+    if (coarsePointer.matches) return;
+    currentX = event.clientX;
+    currentY = event.clientY;
+    setPointer(currentX, currentY);
+  };
+
+  const tick = (time: number) => {
+    if (coarsePointer.matches && !reducedMotion.matches) {
+      const seconds = time / 300;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const x =
+        width * 0.5 +
+        Math.sin(seconds * 0.19) * width * 0.26 +
+        Math.sin(seconds * 0.071 + 1.7) * width * 0.13;
+      const y =
+        height * 0.5 +
+        Math.cos(seconds * 0.16 + 0.8) * height * 0.28 +
+        Math.sin(seconds * 0.083 + 2.2) * height * 0.11;
+
+      currentX += (x - currentX) * 0.035;
+      currentY += (y - currentY) * 0.035;
+      setPointer(currentX, currentY);
+    }
+
+    window.requestAnimationFrame(tick);
+  };
+
+  window.addEventListener("pointermove", handlePointerMove, { passive: true });
+  window.requestAnimationFrame(tick);
+</script>
