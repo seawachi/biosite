@@ -10,6 +10,18 @@
     },
     {
       "type": "image",
+      "src": "04.jpg",
+      "alt_en": "The RunJump home page with a 7-day streak and a suggestion to play memory games, shown with sample data.",
+      "alt_th": "หน้าหลักของ RunJump แสดงสตรีก 7 วันและคำแนะนำให้ฝึกเกมด้านความจำ ใช้ข้อมูลตัวอย่าง"
+    },
+    {
+      "type": "image",
+      "src": "05.jpg",
+      "alt_en": "The three suggested games of the day next to a chart of brain skills, shown with sample data.",
+      "alt_th": "ภารกิจเกมแนะนำประจำวัน 3 เกม คู่กับกราฟทักษะสมอง ใช้ข้อมูลตัวอย่าง"
+    },
+    {
+      "type": "image",
       "src": "01.jpg",
       "alt_en": "A memory game with animal cards, some of them already matched.",
       "alt_th": "เกมความจำจับคู่การ์ดรูปสัตว์ที่จับคู่ได้แล้วบางส่วน"
