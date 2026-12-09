@@ -9,6 +9,13 @@
       "alt_th": "แบบจำลอง SUMO แสดงรถที่ทางแยกซึ่งใช้ไฟจราจรแบบปรับเวลาเอง"
     },
     {
+      "type": "video",
+      "src": "dashboard.mp4",
+      "poster": "dashboard-poster.jpg",
+      "alt_en": "Control dashboard showing five intersections on a map, each with its live light phase and countdown, plus a per-lane queue view and Auto/Manual mode for the selected junction.",
+      "alt_th": "แดชบอร์ดควบคุมแสดงทางแยก 5 แยกบนแผนที่ พร้อมสถานะไฟและเวลานับถอยหลังของแต่ละแยก มุมมองคิวรถรายเลน และโหมด Auto/Manual ของแยกที่เลือก"
+    },
+    {
       "type": "image",
       "src": "02.jpg",
       "alt_en": "The trained detector marking vehicles in a night test image.",
