@@ -1,0 +1,30 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { translations } from "@/i18n/translations";
+---
+
+<BaseLayout t={translations.en}>
+  <div class="page not-found">
+    <h1>Page not found</h1>
+    <p lang="th">ไม่พบหน้านี้</p>
+    <div class="btns">
+      <a class="btn primary" href="/">Home</a>
+      <a class="btn" href="/th/" lang="th">หน้าแรก</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-top: 30vh;
+  }
+
+  h1 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+  }
+</style>

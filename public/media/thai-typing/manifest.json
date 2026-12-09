@@ -1,0 +1,24 @@
+{
+  "slug": "thai-typing",
+  "items": [
+    {
+      "type": "video",
+      "src": "clip.mp4",
+      "poster": "poster.jpg",
+      "alt_en": "Typing Thai words one by one while a log marks each answer right or wrong.",
+      "alt_th": "พิมพ์คำไทยทีละคำ พร้อมบันทึกว่าแต่ละคำถูกหรือผิด"
+    },
+    {
+      "type": "image",
+      "src": "01.jpg",
+      "alt_en": "Typing practice mode, with a Thai word above the text box.",
+      "alt_th": "โหมดพิมพ์จากคำ แสดงคำไทยเหนือช่องพิมพ์"
+    },
+    {
+      "type": "image",
+      "src": "02.jpg",
+      "alt_en": "Listening mode, with a button to hear the word again.",
+      "alt_th": "โหมดฟังเสียง มีปุ่มให้ฟังคำอีกครั้ง"
+    }
+  ]
+}

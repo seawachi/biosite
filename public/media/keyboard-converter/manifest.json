@@ -1,0 +1,24 @@
+{
+  "slug": "keyboard-converter",
+  "items": [
+    {
+      "type": "video",
+      "src": "clip.mp4",
+      "poster": "poster.jpg",
+      "alt_en": "Text typed with the wrong keyboard layout is converted to the right language in the extension popup.",
+      "alt_th": "ข้อความที่พิมพ์ผิดแป้นถูกแปลงเป็นภาษาที่ถูกต้องในหน้าต่างของส่วนขยาย"
+    },
+    {
+      "type": "image",
+      "src": "01.jpg",
+      "alt_en": "Letters typed on the English layout turned into the Thai greeting สวัสดีครับ.",
+      "alt_th": "ตัวอักษรที่พิมพ์บนแป้นอังกฤษถูกแปลงเป็นคำว่า สวัสดีครับ"
+    },
+    {
+      "type": "image",
+      "src": "02.jpg",
+      "alt_en": "Letters typed on the Thai layout turned into the English words good morning.",
+      "alt_th": "ตัวอักษรที่พิมพ์บนแป้นไทยถูกแปลงเป็นคำว่า good morning"
+    }
+  ]
+}

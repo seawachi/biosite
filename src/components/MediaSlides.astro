@@ -1,0 +1,242 @@
+---
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { ChevronLeft, ChevronRight, Pause, Play } from "@lucide/astro";
+import type { Translation } from "@/i18n/translations";
+
+type Props = {
+  slug: string;
+  title: string;
+  t: Translation;
+};
+
+type Item = {
+  type: "video" | "image";
+  src: string;
+  poster?: string;
+  alt_en: string;
+  alt_th: string;
+};
+
+const { slug, title, t } = Astro.props;
+
+// Each project keeps its media and a manifest.json in public/media/<slug>/.
+const file = join(process.cwd(), "public/media", slug, "manifest.json");
+const items: Item[] = existsSync(file)
+  ? JSON.parse(readFileSync(file, "utf8")).items
+  : [];
+const url = (name: string) => `/media/${slug}/${name}`;
+const alt = (item: Item) => (t.locale === "th" ? item.alt_th : item.alt_en);
+const many = items.length > 1;
+---
+
+{
+  items.length > 0 && (
+    <div
+      class="slides"
+      role="region"
+      aria-label={`${t.mediaLabel}: ${title}`}
+      data-play={t.playLabel}
+      data-pause={t.pauseLabel}
+    >
+      <div class="track" tabindex={many ? 0 : undefined}>
+        {items.map((item) => (
+          <div class="slide">
+            {item.type === "video" ? (
+              <>
+                <video
+                  src={url(item.src)}
+                  poster={item.poster && url(item.poster)}
+                  width="1280"
+                  height="720"
+                  aria-label={alt(item)}
+                  role="img"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                />
+                <button class="play" type="button" aria-label={t.playLabel}>
+                  <Play class="icon-play" size={16} aria-hidden="true" />
+                  <Pause class="icon-pause" size={16} aria-hidden="true" />
+                </button>
+              </>
+            ) : (
+              <img
+                src={url(item.src)}
+                alt={alt(item)}
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+          </div>
+        ))}
+      </div>
+      {many && (
+        <div class="bar">
+          <span class="count" aria-live="polite">
+            1 / {items.length}
+          </span>
+          <button class="prev" type="button" aria-label={t.prevLabel} disabled>
+            <ChevronLeft size={18} aria-hidden="true" />
+          </button>
+          <button class="next" type="button" aria-label={t.nextLabel}>
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .slides {
+    margin: 0.9rem 0 0;
+  }
+
+  .track {
+    display: flex;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--line);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .track:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+  }
+
+  .slide {
+    position: relative;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .slide img,
+  .slide video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  button {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--fg);
+    cursor: pointer;
+    transition: border-color 160ms ease;
+  }
+
+  button:hover:not(:disabled) {
+    border-color: var(--fg);
+  }
+
+  button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .play {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+  }
+
+  .play:not([data-playing]) .icon-pause,
+  .play[data-playing] .icon-play {
+    display: none;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+
+  .count {
+    margin-right: auto;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+
+<script>
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  for (const box of document.querySelectorAll<HTMLElement>(".slides")) {
+    const track = box.querySelector<HTMLElement>(".track")!;
+    const slides = [...box.querySelectorAll<HTMLElement>(".slide")];
+    const prev = box.querySelector<HTMLButtonElement>(".prev");
+    const next = box.querySelector<HTMLButtonElement>(".next");
+    const count = box.querySelector<HTMLElement>(".count");
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (step: number) =>
+      track.scrollTo({
+        left: (current() + step) * track.clientWidth,
+        behavior: calm ? "instant" : "smooth",
+      });
+
+    prev?.addEventListener("click", () => go(-1));
+    next?.addEventListener("click", () => go(1));
+    track.addEventListener("scroll", () => {
+      const i = current();
+      const text = `${i + 1} / ${slides.length}`;
+      if (count && count.textContent !== text) count.textContent = text;
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === slides.length - 1;
+    });
+
+    for (const video of box.querySelectorAll("video")) {
+      const button =
+        video.parentElement!.querySelector<HTMLButtonElement>(".play")!;
+      // Once someone pauses a clip it stays paused.
+      let wanted = !calm;
+      const sync = () => {
+        button.toggleAttribute("data-playing", !video.paused);
+        button.setAttribute(
+          "aria-label",
+          (video.paused ? box.dataset.play : box.dataset.pause) ?? "",
+        );
+      };
+      const play = () => void video.play().catch(() => {});
+
+      video.addEventListener("play", sync);
+      video.addEventListener("pause", sync);
+      button.addEventListener("click", () => {
+        wanted = video.paused;
+        if (wanted) play();
+        else video.pause();
+      });
+      new IntersectionObserver(
+        ([entry]) => {
+          if (entry!.isIntersecting && wanted) play();
+          else video.pause();
+        },
+        { threshold: 0.5 },
+      ).observe(video);
+    }
+  }
+</script>

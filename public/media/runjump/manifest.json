@@ -1,0 +1,30 @@
+{
+  "slug": "runjump",
+  "items": [
+    {
+      "type": "video",
+      "src": "clip.mp4",
+      "poster": "poster.jpg",
+      "alt_en": "Playing a card matching game and then a colour sorting game in RunJump.",
+      "alt_th": "การเล่นเกมจับคู่การ์ดและเกมเรียงสีใน RunJump"
+    },
+    {
+      "type": "image",
+      "src": "01.jpg",
+      "alt_en": "A memory game with animal cards, some of them already matched.",
+      "alt_th": "เกมความจำจับคู่การ์ดรูปสัตว์ที่จับคู่ได้แล้วบางส่วน"
+    },
+    {
+      "type": "image",
+      "src": "02.jpg",
+      "alt_en": "A game where coloured balls are sorted into tubes.",
+      "alt_th": "เกมเรียงลูกบอลสีลงหลอด"
+    },
+    {
+      "type": "image",
+      "src": "03.jpg",
+      "alt_en": "A mining game with a claw above rocks and gold.",
+      "alt_th": "เกมขุดแร่ที่มีตะขอคีบอยู่เหนือก้อนหินและทอง"
+    }
+  ]
+}

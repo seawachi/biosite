@@ -16,6 +16,16 @@ npm run build
 npm run preview
 ```
 
+## Cloudflare Pages
+
+Connect this repository in Cloudflare Pages with:
+
+- Framework preset: Astro
+- Build command: `npm run build`
+- Build output directory: `dist`
+
+The Node version comes from `.node-version`.
+
 ## Cloud Run
 
 Build and deploy the container:

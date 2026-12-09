@@ -1,0 +1,30 @@
+{
+  "slug": "cu-events",
+  "items": [
+    {
+      "type": "video",
+      "src": "clip.mp4",
+      "poster": "poster.jpg",
+      "alt_en": "The CU First Date and Rubpuenkaomai 2026 event sites side by side, moving from their landing pages to scrolling pages.",
+      "alt_th": "เว็บไซต์งาน CU First Date และรับเพื่อนก้าวใหม่ 2026 วางคู่กัน เริ่มจากหน้าแรกแล้วเลื่อนดูหน้าด้านใน"
+    },
+    {
+      "type": "image",
+      "src": "01.jpg",
+      "alt_en": "Landing pages of the CU First Date and Rubpuenkaomai 2026 sites.",
+      "alt_th": "หน้าแรกของเว็บไซต์ CU First Date และรับเพื่อนก้าวใหม่ 2026"
+    },
+    {
+      "type": "image",
+      "src": "02.jpg",
+      "alt_en": "The First Date venue map next to the Rubpuenkaomai My Freshy Story page.",
+      "alt_th": "แผนที่งาน First Date คู่กับหน้า My Freshy Story ของรับเพื่อนก้าวใหม่"
+    },
+    {
+      "type": "image",
+      "src": "03.jpg",
+      "alt_en": "Rubpuenkaomai workshop list and activity registration page.",
+      "alt_th": "หน้ารายการเวิร์กช็อปและหน้าลงทะเบียนกิจกรรมของรับเพื่อนก้าวใหม่"
+    }
+  ]
+}

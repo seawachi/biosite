@@ -1,0 +1,402 @@
+---
+import { Menu, X } from "@lucide/astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import type { Translation } from "@/i18n/translations";
+
+type Props = {
+  t: Translation;
+};
+
+const { t } = Astro.props;
+
+const names = (list: string[]) => list.join(" · ");
+
+// One bar per project and section, in page order.
+const items = [
+  { id: "about", title: t.name, text: t.about },
+  ...t.projects.map((p, i) => ({
+    id: `project-${i}`,
+    title: p.title,
+    text: p.summary ?? p.bullets[0] ?? p.role,
+  })),
+  {
+    id: "side",
+    title: t.sideLabel,
+    text: names(t.sideProjects.map((p) => p.title)),
+  },
+  { id: "activity", title: t.activityLabel, text: "" },
+  {
+    id: "honors",
+    title: t.honorsLabel,
+    text: names(t.honors.map((h) => h.event)),
+  },
+  {
+    id: "education",
+    title: t.educationLabel,
+    text: names(t.education.map((e) => e.school)),
+  },
+  {
+    id: "skills",
+    title: t.skillsLabel,
+    text: names(t.skills.map((s) => s.label)),
+  },
+  { id: "contact", title: t.contactTitle, text: t.contactText },
+];
+
+// The phone menu also has a heading link above the projects.
+const isProject = (id: string) => id.startsWith("project-");
+const menu = items.flatMap((item) => {
+  if (item.id === "about") return [{ ...item, title: t.scrollLabel }];
+  if (item.id === "project-0")
+    return [{ id: "work", title: t.workLabel }, item];
+  return [item];
+});
+---
+
+<nav class="page-nav" aria-label={t.navLabel}>
+  {
+    items.map((item) => (
+      <a href={`#${item.id}`} aria-label={item.title}>
+        <span class="mark" />
+        <span class="card" aria-hidden="true">
+          <b>{item.title}</b>
+          {item.text && <span class="text">{item.text}</span>}
+        </span>
+      </a>
+    ))
+  }
+</nav>
+
+<div class="top-bar">
+  <a class="home" href="#top">Sea</a>
+  <button class="menu-button" type="button" aria-label={t.menuLabel}>
+    <Menu size={22} aria-hidden="true" />
+  </button>
+</div>
+
+<dialog class="drawer" aria-label={t.navLabel}>
+  <div class="drawer-head">
+    <b>{t.navLabel}</b>
+    <button class="close-button" type="button" aria-label={t.closeLabel}>
+      <X size={20} aria-hidden="true" />
+    </button>
+  </div>
+  <nav aria-label={t.navLabel}>
+    {
+      menu.map((item) => (
+        <a class:list={{ sub: isProject(item.id) }} href={`#${item.id}`}>
+          {item.title}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="drawer-foot">
+    <a class="language-link" href={t.switchHref} aria-label={t.switchLabel}>
+      {t.switchText}
+    </a>
+    <ThemeToggle t={t} />
+  </div>
+</dialog>
+
+<style>
+  /* Wide screens: bars at the right edge. */
+  .page-nav {
+    position: fixed;
+    top: 50%;
+    right: 1rem;
+    z-index: 3;
+    display: none;
+    flex-direction: column;
+    transform: translateY(-50%);
+  }
+
+  .page-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 2.5rem;
+    height: 0.9rem;
+    outline: none;
+  }
+
+  .mark {
+    width: 1.25rem;
+    height: 3px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--fg) 30%, var(--bg));
+    transition:
+      width 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .page-nav a:hover .mark,
+  .page-nav a:focus-visible .mark,
+  .page-nav a[aria-current] .mark {
+    width: 1.75rem;
+    background: var(--fg);
+  }
+
+  .card {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 0.5rem);
+    display: block;
+    width: 17rem;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.14);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(6px, -50%);
+    transition:
+      opacity 140ms ease,
+      transform 140ms ease,
+      visibility 140ms;
+  }
+
+  .page-nav a:hover .card,
+  .page-nav a:focus-visible .card {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+  }
+
+  .card b {
+    display: block;
+    font-weight: 600;
+  }
+
+  .text {
+    display: -webkit-box;
+    margin-top: 0.2rem;
+    overflow: hidden;
+    color: var(--muted);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  /* Phones and tablets: a top bar that opens a menu from the left. */
+  .top-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.5rem;
+    padding: 0 0.4rem 0 1rem;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    visibility: hidden;
+    transform: translateY(-100%);
+    transition:
+      transform 200ms ease,
+      visibility 200ms;
+  }
+
+  :global(:root[data-past-intro]) .top-bar {
+    visibility: visible;
+    transform: none;
+  }
+
+  .home {
+    padding: 0.6rem 0;
+    color: var(--fg);
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .menu-button,
+  .close-button {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--fg);
+    cursor: pointer;
+  }
+
+  .drawer {
+    width: min(20rem, 82vw);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--fg);
+    overscroll-behavior: contain;
+  }
+
+  .drawer[open] {
+    display: flex;
+    flex-direction: column;
+    transition: transform 220ms ease-out;
+  }
+
+  .drawer::backdrop {
+    background: rgb(0 0 0 / 0.5);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  @starting-style {
+    .drawer[open] {
+      transform: translateX(-100%);
+    }
+  }
+
+  .drawer-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.5rem;
+    padding: 0 0.4rem 0 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .drawer nav {
+    flex: 1;
+    padding: 0.6rem 0.5rem;
+    overflow-y: auto;
+  }
+
+  .drawer nav a {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    color: inherit;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .drawer nav .sub {
+    padding-left: 1.75rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .drawer nav a[aria-current],
+  .drawer nav a:active {
+    background: color-mix(in srgb, var(--fg) 9%, transparent);
+    color: var(--fg);
+  }
+
+  .drawer-foot {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 1.25rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .drawer-foot .language-link,
+  .drawer-foot :global(.theme-toggle) {
+    display: grid;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .page-nav {
+      display: flex;
+    }
+
+    .top-bar {
+      display: none;
+    }
+  }
+
+  @media (max-width: 899.98px) {
+    :global(:root[data-past-intro] .site-header) {
+      display: none;
+    }
+
+    :global(:root:has(.drawer[open])) {
+      overflow: hidden;
+    }
+
+    /* Keep jump targets clear of the top bar. */
+    :global(.page [id]:not(#about)) {
+      scroll-margin-top: 4.25rem;
+    }
+
+    :global(.page #about) {
+      scroll-margin-top: 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  const bars = [...document.querySelectorAll<HTMLAnchorElement>(".page-nav a")];
+  const targets = bars.map((a) => document.getElementById(a.hash.slice(1)));
+  const drawer = document.querySelector<HTMLDialogElement>(".drawer")!;
+  const menuLinks = [...drawer.querySelectorAll<HTMLAnchorElement>("nav a")];
+  const about = document.getElementById("about")!;
+
+  const update = () => {
+    const atEnd =
+      innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    // The last part whose top has passed the upper third of the screen.
+    const current = atEnd
+      ? bars.length - 1
+      : targets.findLastIndex(
+          (el) => el && el.getBoundingClientRect().top <= innerHeight / 3,
+        );
+    const hash = bars[current]?.hash;
+    for (const a of [...bars, ...menuLinks]) {
+      if (a.hash === hash) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    }
+    // The phone top bar appears once the intro gives way to the first section.
+    document.documentElement.toggleAttribute(
+      "data-past-intro",
+      about.getBoundingClientRect().top <= innerHeight / 5,
+    );
+  };
+
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+
+  document.querySelector(".menu-button")!.addEventListener("click", () => {
+    drawer.showModal();
+    drawer
+      .querySelector("nav [aria-current]")
+      ?.scrollIntoView({ block: "nearest" });
+  });
+  drawer.querySelector(".close-button")!.addEventListener("click", () => {
+    drawer.close();
+  });
+  menuLinks.forEach((a) => a.addEventListener("click", () => drawer.close()));
+  // A tap outside the drawer lands on its backdrop.
+  drawer.addEventListener("click", (event) => {
+    if (
+      event.target === drawer &&
+      event.clientX > drawer.getBoundingClientRect().right
+    )
+      drawer.close();
+  });
+</script>

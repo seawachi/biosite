@@ -1,0 +1,24 @@
+{
+  "slug": "traffic-control",
+  "items": [
+    {
+      "type": "video",
+      "src": "clip.mp4",
+      "poster": "poster.jpg",
+      "alt_en": "SUMO simulation of cars at a junction with adaptive traffic lights.",
+      "alt_th": "แบบจำลอง SUMO แสดงรถที่ทางแยกซึ่งใช้ไฟจราจรแบบปรับเวลาเอง"
+    },
+    {
+      "type": "image",
+      "src": "01.jpg",
+      "alt_en": "The trained detector marking vehicles in a daytime test image.",
+      "alt_th": "โมเดลที่เทรนแล้วตีกรอบรถในภาพทดสอบตอนกลางวัน"
+    },
+    {
+      "type": "image",
+      "src": "02.jpg",
+      "alt_en": "The trained detector marking vehicles in a night test image.",
+      "alt_th": "โมเดลที่เทรนแล้วตีกรอบรถในภาพทดสอบตอนกลางคืน"
+    }
+  ]
+}

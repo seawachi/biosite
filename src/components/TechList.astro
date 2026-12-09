@@ -1,0 +1,184 @@
+---
+import {
+  siArduino,
+  siBetterauth,
+  siC,
+  siCloudflare,
+  siCplusplus,
+  siCss,
+  siDocker,
+  siDrizzle,
+  siFastapi,
+  siFigma,
+  siGit,
+  siGithub,
+  siGithubactions,
+  siGooglechrome,
+  siGooglecloud,
+  siHtml5,
+  siHuggingface,
+  siJavascript,
+  siLangchain,
+  siLinux,
+  siLua,
+  siNestjs,
+  siNextdotjs,
+  siPandas,
+  siPostgresql,
+  siPython,
+  siPytorch,
+  siReact,
+  siResend,
+  siScikitlearn,
+  siStripe,
+  siSupabase,
+  siTailwindcss,
+  siTypescript,
+  siUbuntu,
+  siUltralytics,
+  type SimpleIcon,
+} from "simple-icons";
+import {
+  ArrowDownWideNarrow,
+  Bot,
+  CarFront,
+  CloudCog,
+  Database,
+  Gamepad2,
+  Infinity as Loop,
+  RefreshCw,
+  ScanSearch,
+  Search,
+  Server,
+  Smartphone,
+} from "@lucide/astro";
+
+type Props = {
+  value: string;
+};
+
+const brands: Record<string, SimpleIcon[]> = {
+  Arduino: [siArduino],
+  "Better Auth": [siBetterauth],
+  "C/C++": [siC, siCplusplus],
+  Cloudflare: [siCloudflare],
+  "Cloudflare R2": [siCloudflare],
+  Docker: [siDocker],
+  "Drizzle ORM": [siDrizzle],
+  FastAPI: [siFastapi],
+  Figma: [siFigma],
+  "Git/GitHub": [siGit, siGithub],
+  "GitHub Actions": [siGithubactions],
+  "Google Cloud": [siGooglecloud],
+  "Google Cloud (Cloud Run, Cloud SQL)": [siGooglecloud],
+  "Chrome extension": [siGooglechrome],
+  "HTML/CSS": [siHtml5, siCss],
+  "Hugging Face": [siHuggingface],
+  JavaScript: [siJavascript],
+  LangChain: [siLangchain],
+  Lua: [siLua],
+  NestJS: [siNestjs],
+  "Next.js": [siNextdotjs],
+  pandas: [siPandas],
+  PostgreSQL: [siPostgresql],
+  Python: [siPython],
+  PyTorch: [siPytorch],
+  React: [siReact],
+  Resend: [siResend],
+  "scikit-learn": [siScikitlearn],
+  Stripe: [siStripe],
+  Supabase: [siSupabase],
+  "Tailwind CSS": [siTailwindcss],
+  TypeScript: [siTypescript],
+  "Ubuntu/Linux": [siUbuntu, siLinux],
+  YOLO: [siUltralytics],
+};
+
+// No official logo: a plain symbol instead.
+const symbols: Record<string, typeof Database> = {
+  "Agile/Scrum": RefreshCw,
+  Blynk: Smartphone,
+  BM25: Search,
+  "CI/CD": Loop,
+  "Cloud Run": CloudCog,
+  "Cloud SQL": Database,
+  FAISS: ScanSearch,
+  Phaser: Gamepad2,
+  Reranking: ArrowDownWideNarrow,
+  Scrum: RefreshCw,
+  SQL: Database,
+  Staging: Server,
+  SUMO: CarFront,
+  "Thai LLMs": Bot,
+};
+
+// Near-black and near-white logos would vanish on one theme, so they use the text colour.
+const brandColor = (hex: string) => {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const light = 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+  return light < 60 || light > 245 ? "var(--fg)" : `#${hex}`;
+};
+
+// Split on "·" and commas, but not on commas inside brackets.
+const items = Astro.props.value.split(/ · |, (?![^(]*\))/);
+---
+
+<ul class="stack">
+  {
+    items.map((name) => {
+      const Symbol = symbols[name];
+      return (
+        <li>
+          {brands[name]?.map((icon) => (
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              style={`--brand:${brandColor(icon.hex)}`}
+            >
+              <path d={icon.path} />
+            </svg>
+          ))}
+          {Symbol && <Symbol size={16} aria-hidden="true" />}
+          <span>{name}</span>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    transition: color 160ms ease;
+  }
+
+  svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  svg:not(.lucide) {
+    fill: var(--brand);
+  }
+
+  @media (hover: hover) {
+    li:hover {
+      color: var(--fg);
+    }
+  }
+</style>

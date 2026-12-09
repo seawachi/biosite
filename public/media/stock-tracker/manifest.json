@@ -1,0 +1,30 @@
+{
+  "slug": "stock-tracker",
+  "items": [
+    {
+      "type": "video",
+      "src": "clip.mp4",
+      "poster": "poster.jpg",
+      "alt_en": "Loading a sample CSV file, then scrolling through the portfolio it produces.",
+      "alt_th": "โหลดไฟล์ CSV ตัวอย่าง แล้วเลื่อนดูพอร์ตหุ้นที่ระบบสรุปให้"
+    },
+    {
+      "type": "image",
+      "src": "01.jpg",
+      "alt_en": "Portfolio summary cards and a holdings table made from sample data.",
+      "alt_th": "การ์ดสรุปพอร์ตและตารางหุ้นที่ถืออยู่จากข้อมูลตัวอย่าง"
+    },
+    {
+      "type": "image",
+      "src": "02.jpg",
+      "alt_en": "Closed positions and a tax and dividend summary made from sample data.",
+      "alt_th": "หุ้นที่ขายหมดแล้ว พร้อมสรุปภาษีและเงินปันผลจากข้อมูลตัวอย่าง"
+    },
+    {
+      "type": "image",
+      "src": "03.jpg",
+      "alt_en": "The transaction history table made from sample data.",
+      "alt_th": "ตารางประวัติการซื้อขายจากข้อมูลตัวอย่าง"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+---
+import { contact, type Translation } from "@/i18n/translations";
+import { activity } from "@/lib/github";
+
+type Props = {
+  t: Translation;
+};
+
+const { t } = Astro.props;
+const { total, days } = await activity;
+
+const utc = (date: string) => new Date(`${date}T00:00:00Z`);
+const format = (date: string) =>
+  utc(date).toLocaleDateString(t.locale === "th" ? "th-TH" : "en-GB", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+// One column per week, Sunday at the top.
+const step = 13;
+const offset = utc(days[0]!.date).getUTCDay();
+const weeks = Math.ceil((days.length + offset) / 7);
+const text = t.activityTotal.replace("{n}", total.toLocaleString("en-US"));
+---
+
+<a class="activity" href={contact.github} target="_blank" rel="noopener">
+  <svg
+    viewBox={`0 0 ${weeks * step - 3} ${7 * step - 3}`}
+    role="img"
+    aria-label={text}
+  >
+    {
+      days.map(({ level }, i) => (
+        <rect
+          class={`l${level}`}
+          x={Math.floor((i + offset) / 7) * step}
+          y={((i + offset) % 7) * step}
+          width="10"
+          height="10"
+          rx="2"
+        />
+      ))
+    }
+  </svg>
+  <span class="caption" aria-hidden="true">
+    <b>{text}</b>
+    <span>{format(days[0]!.date)} – {format(days.at(-1)!.date)}</span>
+  </span>
+</a>
+
+<style>
+  .activity {
+    display: block;
+    margin-top: 1rem;
+    text-decoration: none;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  rect {
+    fill: color-mix(in srgb, var(--fg) var(--strength), var(--bg));
+  }
+
+  .l0 {
+    --strength: 6%;
+  }
+
+  .l1 {
+    --strength: 30%;
+  }
+
+  .l2 {
+    --strength: 52%;
+  }
+
+  .l3 {
+    --strength: 76%;
+  }
+
+  .l4 {
+    --strength: 100%;
+  }
+
+  .caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.1rem 1rem;
+    margin-top: 0.7rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .caption b {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .activity:hover b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

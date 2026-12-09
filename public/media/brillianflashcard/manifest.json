@@ -1,0 +1,36 @@
+{
+  "slug": "brillianflashcard",
+  "items": [
+    {
+      "type": "video",
+      "src": "clip.mp4",
+      "poster": "poster.jpg",
+      "alt_en": "Flipping through flashcards about capital cities and marking each one as remembered.",
+      "alt_th": "การพลิกแฟลชการ์ดเรื่องเมืองหลวงและกดว่าจำได้ทีละใบ"
+    },
+    {
+      "type": "image",
+      "src": "01.jpg",
+      "alt_en": "A flashcard answer showing a capital city and its country's flag.",
+      "alt_th": "ด้านคำตอบของแฟลชการ์ด แสดงชื่อเมืองหลวงและธงชาติ"
+    },
+    {
+      "type": "image",
+      "src": "02.jpg",
+      "alt_en": "The summary tab of a study deck about capital cities.",
+      "alt_th": "แท็บสรุปของชุดการ์ดเรื่องเมืองหลวง"
+    },
+    {
+      "type": "image",
+      "src": "03.jpg",
+      "alt_en": "The list of question and answer flashcards in a deck.",
+      "alt_th": "รายการแฟลชการ์ดคำถามและคำตอบในชุดการ์ด"
+    },
+    {
+      "type": "image",
+      "src": "04.jpg",
+      "alt_en": "The Create Study Decks page with a file upload area.",
+      "alt_th": "หน้าสร้างชุดการ์ดพร้อมพื้นที่อัปโหลดไฟล์"
+    }
+  ]
+}

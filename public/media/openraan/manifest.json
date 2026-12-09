@@ -1,0 +1,49 @@
+{
+  "slug": "openraan",
+  "items": [
+    {
+      "type": "video",
+      "src": "storefront.mp4",
+      "poster": "storefront-poster.jpg",
+      "alt_en": "Shopping in an Openraan demo plant store, from the home page to a monstera plant and then the cart.",
+      "alt_th": "เลือกซื้อสินค้าในร้านต้นไม้ตัวอย่างบน Openraan ตั้งแต่หน้าแรก หน้ามอนสเตอร่า จนถึงตะกร้า"
+    },
+    {
+      "type": "image",
+      "src": "01.jpg",
+      "alt_en": "The home page of an Openraan demo plant store.",
+      "alt_th": "หน้าแรกของร้านต้นไม้ตัวอย่างบน Openraan"
+    },
+    {
+      "type": "image",
+      "src": "05.jpg",
+      "alt_en": "A monstera product page in an Openraan demo plant store, with pot size options and an add-to-cart button.",
+      "alt_th": "หน้าสินค้ามอนสเตอร่าในร้านต้นไม้ตัวอย่างบน Openraan มีตัวเลือกขนาดกระถางและปุ่มเพิ่มลงตะกร้า"
+    },
+    {
+      "type": "image",
+      "src": "06.jpg",
+      "alt_en": "The shopping cart in an Openraan demo plant store, with the order total on the right.",
+      "alt_th": "ตะกร้าสินค้าในร้านต้นไม้ตัวอย่างบน Openraan แสดงยอดรวมทางขวา"
+    },
+    {
+      "type": "video",
+      "src": "clip.mp4",
+      "poster": "poster.jpg",
+      "alt_en": "Switching shop themes in the Openraan seller dashboard, with the store preview changing to match.",
+      "alt_th": "สลับธีมร้านในแดชบอร์ดผู้ขายของ Openraan โดยภาพตัวอย่างหน้าร้านเปลี่ยนตามทันที"
+    },
+    {
+      "type": "image",
+      "src": "02.jpg",
+      "alt_en": "The Openraan theme editor with ready-made themes on the left and a store preview on the right.",
+      "alt_th": "หน้าแก้ไขธีมของ Openraan มีธีมสำเร็จรูปทางซ้ายและตัวอย่างหน้าร้านทางขวา"
+    },
+    {
+      "type": "image",
+      "src": "03.jpg",
+      "alt_en": "The product list in the Openraan seller dashboard, filled with sample products.",
+      "alt_th": "รายการสินค้าในแดชบอร์ดผู้ขายของ Openraan พร้อมสินค้าตัวอย่าง"
+    }
+  ]
+}

@@ -31,7 +31,8 @@ const { t } = Astro.props;
 
 <script>
   const storageKey = "biosite-theme";
-  const button = document.querySelector<HTMLButtonElement>(".theme-toggle");
+  // One in the floating pill, one in the phone menu.
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".theme-toggle");
   const root = document.documentElement;
 
   const getPreferredTheme = () => {
@@ -44,14 +45,18 @@ const { t } = Astro.props;
 
   const setTheme = (theme: "light" | "dark") => {
     root.dataset.theme = theme;
-    button?.setAttribute("aria-pressed", String(theme === "dark"));
+    buttons.forEach((button) =>
+      button.setAttribute("aria-pressed", String(theme === "dark")),
+    );
   };
 
   setTheme(getPreferredTheme());
 
-  button?.addEventListener("click", () => {
-    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-    window.localStorage.setItem(storageKey, nextTheme);
-    setTheme(nextTheme);
-  });
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      window.localStorage.setItem(storageKey, nextTheme);
+      setTheme(nextTheme);
+    }),
+  );
 </script>

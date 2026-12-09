@@ -1,0 +1,30 @@
+{
+  "slug": "cedt-solution",
+  "items": [
+    {
+      "type": "video",
+      "src": "clip.mp4",
+      "poster": "poster.jpg",
+      "alt_en": "Searching and filtering capstone projects in CEDT Capstone, shown with sample data.",
+      "alt_th": "การค้นหาและกรองโครงงานในระบบ CEDT Capstone แสดงด้วยข้อมูลตัวอย่าง"
+    },
+    {
+      "type": "image",
+      "src": "01.jpg",
+      "alt_en": "The Browse Capstone Projects page with filters and sample project cards.",
+      "alt_th": "หน้ารวมโครงงานพร้อมตัวกรองและการ์ดโครงงานตัวอย่าง"
+    },
+    {
+      "type": "image",
+      "src": "02.jpg",
+      "alt_en": "A milestone board with To Do, In Progress and Completed columns, using sample data.",
+      "alt_th": "บอร์ดไมล์สโตนแบ่งเป็นคอลัมน์ To Do, In Progress และ Completed ใช้ข้อมูลตัวอย่าง"
+    },
+    {
+      "type": "image",
+      "src": "03.jpg",
+      "alt_en": "A milestone page with a weekly update, a mentor comment and a progress bar, using sample data.",
+      "alt_th": "หน้าไมล์สโตนที่มีอัปเดตรายสัปดาห์ ความเห็นจากที่ปรึกษา และแถบความคืบหน้า ใช้ข้อมูลตัวอย่าง"
+    }
+  ]
+}

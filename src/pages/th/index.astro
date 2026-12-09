@@ -1,56 +1,11 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Home from "@/components/Home.astro";
 import { translations } from "@/i18n/translations";
 
 const t = translations.th;
 ---
 
 <BaseLayout t={t}>
-  <section class="intro-section" aria-label={t.introText}>
-    <h1 class="typing-text">{t.introText}</h1>
-    <a class="scroll-hook" href="#timeline-heading">{t.timelineLabel}</a>
-  </section>
-
-  <section class="timeline-section" aria-labelledby="timeline-heading">
-    <div class="timeline-wrap">
-      <h2 id="timeline-heading">{t.timelineLabel}</h2>
-      <ol class="timeline-list">
-        {
-          t.timeline.map((item, index) => (
-            <li
-              class:list={["timeline-item", item.current && "is-active"]}
-              data-animate="timeline"
-              style={`--timeline-index: ${index}`}
-            >
-              <p class="timeline-period">{item.period}</p>
-              <div class="timeline-content">
-                <h3>{item.title}</h3>
-                <p>{item.organization}</p>
-                {item.location && <p>{item.location}</p>}
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <script>
-    const items = document.querySelectorAll<HTMLElement>(
-      '[data-animate="timeline"]',
-    );
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.28 },
-    );
-
-    items.forEach((item) => observer.observe(item));
-  </script>
+  <Home t={t} />
 </BaseLayout>
