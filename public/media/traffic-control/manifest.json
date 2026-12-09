@@ -10,15 +10,21 @@
     },
     {
       "type": "image",
-      "src": "01.jpg",
-      "alt_en": "The trained detector marking vehicles in a daytime test image.",
-      "alt_th": "โมเดลที่เทรนแล้วตีกรอบรถในภาพทดสอบตอนกลางวัน"
-    },
-    {
-      "type": "image",
       "src": "02.jpg",
       "alt_en": "The trained detector marking vehicles in a night test image.",
       "alt_th": "โมเดลที่เทรนแล้วตีกรอบรถในภาพทดสอบตอนกลางคืน"
+    },
+    {
+      "type": "image",
+      "src": "04.jpg",
+      "alt_en": "The trained detector marking vehicles on a daytime test image from another approach, with the project's calibrated lane zones overlaid.",
+      "alt_th": "โมเดลที่เทรนแล้วตีกรอบรถในภาพทดสอบตอนกลางวันจากอีกฝั่งของทางแยก พร้อมโซนเลนที่ปรับเทียบไว้ในโปรเจกต์ซ้อนบนภาพ"
+    },
+    {
+      "type": "image",
+      "src": "05.jpg",
+      "alt_en": "Side-by-side on the same daytime test image: pretrained YOLO26s finds 16 vehicles, the fine-tuned Thai traffic model finds 44.",
+      "alt_th": "เปรียบเทียบบนภาพทดสอบกลางวันภาพเดียวกัน YOLO26s แบบ pretrained ตรวจเจอรถ 16 คัน ส่วนโมเดลที่เทรนกับข้อมูลจราจรไทยตรวจเจอ 44 คัน"
     }
   ]
 }
