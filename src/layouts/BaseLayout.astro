@@ -2,13 +2,23 @@
 import GlowGrid from "@/components/GlowGrid.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
 import type { Translation } from "@/i18n/translations";
+import { buildJsonLd, localePaths, ogImage } from "@/lib/seo";
 import "@/styles/global.css";
 
 type Props = {
   t: Translation;
+  /** Set on pages that should stay out of search results, like 404. */
+  noindex?: boolean;
 };
 
-const { t } = Astro.props;
+const { t, noindex = false } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(localePaths[t.locale], site).href;
+const alternates = (
+  Object.keys(localePaths) as (keyof typeof localePaths)[]
+).map((locale) => ({ locale, href: new URL(localePaths[locale], site).href }));
+const image = new URL(ogImage.path, site).href;
+const jsonLd = JSON.stringify(buildJsonLd(t, site)).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -18,6 +28,56 @@ const { t } = Astro.props;
     <meta name="description" content={t.description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{t.title}</title>
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <meta
+            name="robots"
+            content="index, follow, max-image-preview:large, max-snippet:-1"
+          />
+          <link rel="canonical" href={canonical} />
+          {alternates.map((a) => (
+            <link rel="alternate" hreflang={a.locale} href={a.href} />
+          ))}
+          <link
+            rel="alternate"
+            hreflang="x-default"
+            href={new URL("/", site).href}
+          />
+          <script type="application/ld+json" set:html={jsonLd} />
+        </>
+      )
+    }
+    <meta name="author" content="Wachirawich Boonsin" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Sea · Wachirawich Boonsin" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:locale"
+      content={t.locale === "th" ? "th_TH" : "en_US"}
+    />
+    <meta
+      property="og:locale:alternate"
+      content={t.locale === "th" ? "en_US" : "th_TH"}
+    />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content={String(ogImage.width)} />
+    <meta property="og:image:height" content={String(ogImage.height)} />
+    <meta property="og:image:alt" content={t.photoAlt} />
+    <meta property="profile:first_name" content="Wachirawich" />
+    <meta property="profile:last_name" content="Boonsin" />
+    <meta property="profile:username" content="seawachi" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={t.title} />
+    <meta name="twitter:description" content={t.description} />
+    <meta name="twitter:image" content={image} />
     <link rel="icon" href="/favicon.gif" type="image/gif" sizes="64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
