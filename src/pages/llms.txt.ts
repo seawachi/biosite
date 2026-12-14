@@ -16,15 +16,13 @@ export const GET: APIRoute = ({ site }) => {
       lines.push(...p.features.map((f) => `- ${f.name}: ${f.text}`));
     lines.push(...p.bullets.map((b) => `- ${b}`));
     if (p.tech) lines.push(`Tech: ${p.tech}`);
-    if (p.links) lines.push(...p.links.map((l) => `Link: ${l.href}`));
+    if (p.links) lines.push(...p.links.map((l) => `- [${l.label}](${l.href})`));
     return lines.join("\n");
   });
 
   const side = t.sideProjects.map(
     (p) =>
-      `- ${p.title} (${p.period}): ${p.summary} Tech: ${p.tech}. ${p.links
-        .map((l) => l.href)
-        .join(" ")}`,
+      `- [${p.title}](${p.links[0]?.href ?? url("/")}) (${p.period}): ${p.summary} Tech: ${p.tech}.`,
   );
 
   const body = `# ${t.name} (Sea)
@@ -35,13 +33,15 @@ ${t.about}
 
 ${t.seekingLead} ${t.seekingRoles}.
 
-- Website (English): ${url("/")}
-- Website (Thai): ${url("/th/")}
-- Resume (PDF): ${url(contact.resume)}
-- GitHub: ${contact.github}
-- Email: ${email}
-- Location: Bangkok, Thailand
-- Thai name: ${translations.th.name}
+Location: Bangkok, Thailand. Thai name: ${translations.th.name}.
+
+## Links
+
+- [Portfolio (English)](${url("/")}): full profile with projects, media and skills
+- [Portfolio (Thai)](${url("/th/")}): the same profile in Thai
+- [Resume (PDF)](${url(contact.resume)}): one-page internship resume
+- [GitHub](${contact.github}): code and contribution history
+- [Email](mailto:${email}): ${email}
 
 ## Education
 
