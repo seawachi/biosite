@@ -46,7 +46,7 @@ const jsonLd = JSON.stringify(buildJsonLd(t, site)).replace(/</g, "\\u003c");
             hreflang="x-default"
             href={new URL("/", site).href}
           />
-          <script type="application/ld+json" set:html={jsonLd} />
+          <script type="application/ld+json" is:inline set:html={jsonLd} />
         </>
       )
     }

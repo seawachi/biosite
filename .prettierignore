@@ -5,3 +5,4 @@ package-lock.json
 design-draft
 public/media
 .briefs
+public/google*.html

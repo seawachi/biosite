@@ -46,7 +46,7 @@ const many = items.length > 1;
               <>
                 <video
                   src={url(item.src)}
-                  poster={item.poster && url(item.poster)}
+                  data-poster={item.poster && url(item.poster)}
                   width="1280"
                   height="720"
                   aria-label={alt(item)}
@@ -186,7 +186,26 @@ const many = items.length > 1;
 <script>
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Posters load only when their slideshow is near the screen, so the first
+  // visit doesn't download every poster on the page at once.
+  const posters = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const video of entry.target.querySelectorAll<HTMLVideoElement>(
+          "video[data-poster]",
+        )) {
+          video.poster = video.dataset.poster!;
+          video.removeAttribute("data-poster");
+        }
+        posters.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "800px 0px" },
+  );
+
   for (const box of document.querySelectorAll<HTMLElement>(".slides")) {
+    posters.observe(box);
     const track = box.querySelector<HTMLElement>(".track")!;
     const slides = [...box.querySelectorAll<HTMLElement>(".slide")];
     const prev = box.querySelector<HTMLButtonElement>(".prev");
