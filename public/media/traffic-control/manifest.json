@@ -3,33 +3,33 @@
   "items": [
     {
       "type": "video",
-      "src": "clip.mp4",
-      "poster": "poster.jpg",
+      "src": "adaptive-traffic-light-sumo-simulation.mp4",
+      "poster": "adaptive-traffic-light-sumo-simulation.jpg",
       "alt_en": "SUMO simulation of cars at a junction with adaptive traffic lights.",
       "alt_th": "แบบจำลอง SUMO แสดงรถที่ทางแยกซึ่งใช้ไฟจราจรแบบปรับเวลาเอง"
     },
     {
       "type": "video",
-      "src": "dashboard.mp4",
-      "poster": "dashboard-poster.jpg",
+      "src": "adaptive-traffic-control-dashboard.mp4",
+      "poster": "adaptive-traffic-control-dashboard.jpg",
       "alt_en": "Control dashboard showing five intersections on a map, each with its live light phase and countdown, plus a per-lane queue view and Auto/Manual mode for the selected junction.",
       "alt_th": "แดชบอร์ดควบคุมแสดงทางแยก 5 แยกบนแผนที่ พร้อมสถานะไฟและเวลานับถอยหลังของแต่ละแยก มุมมองคิวรถรายเลน และโหมด Auto/Manual ของแยกที่เลือก"
     },
     {
       "type": "image",
-      "src": "02.jpg",
+      "src": "yolo-vehicle-detection-night.jpg",
       "alt_en": "The trained detector marking vehicles in a night test image.",
       "alt_th": "โมเดลที่เทรนแล้วตีกรอบรถในภาพทดสอบตอนกลางคืน"
     },
     {
       "type": "image",
-      "src": "04.jpg",
+      "src": "yolo-vehicle-detection-day.jpg",
       "alt_en": "The trained detector marking vehicles on a daytime test image from another approach, with the project's calibrated lane zones overlaid.",
       "alt_th": "โมเดลที่เทรนแล้วตีกรอบรถในภาพทดสอบตอนกลางวันจากอีกฝั่งของทางแยก พร้อมโซนเลนที่ปรับเทียบไว้ในโปรเจกต์ซ้อนบนภาพ"
     },
     {
       "type": "image",
-      "src": "05.jpg",
+      "src": "yolo26s-pretrained-vs-finetuned-comparison.jpg",
       "alt_en": "Side-by-side on the same daytime test image: pretrained YOLO26s finds 16 vehicles, the fine-tuned Thai traffic model finds 44.",
       "alt_th": "เปรียบเทียบบนภาพทดสอบกลางวันภาพเดียวกัน YOLO26s แบบ pretrained ตรวจเจอรถ 16 คัน ส่วนโมเดลที่เทรนกับข้อมูลจราจรไทยตรวจเจอ 44 คัน"
     }

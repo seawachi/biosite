@@ -192,7 +192,7 @@ export const translations: Record<Locale, Translation> = {
           "Agile sprints; each milestone delivers a full working flow (UI, API, database).",
         ],
         tech: tech.openraan,
-        links: [{ label: "View live", href: links.openraan }],
+        links: [{ label: "Openraan live site", href: links.openraan }],
       },
       {
         period: "2026",
@@ -204,7 +204,7 @@ export const translations: Record<Locale, Translation> = {
           "Built CI/CD pipelines (GitHub Actions) to Google Cloud with separate staging and production environments, which roll back automatically if a release fails.",
         ],
         tech: tech.sgcu,
-        links: [{ label: "View repo", href: links.sgcu }],
+        links: [{ label: "CU events backend repo", href: links.sgcu }],
       },
       {
         period: "2026 – now",
@@ -299,7 +299,7 @@ export const translations: Record<Locale, Translation> = {
         summary:
           "Web app to practise typing Thai words, including a listen-and-type mode.",
         tech: tech.typing,
-        links: [{ label: "View repo", href: links.typing }],
+        links: [{ label: "Thai typing practice repo", href: links.typing }],
       },
       {
         period: "2025",
@@ -308,7 +308,7 @@ export const translations: Record<Locale, Translation> = {
         summary:
           "Chrome extension that fixes text typed with the wrong keyboard language.",
         tech: tech.keyboard,
-        links: [{ label: "View repo", href: links.keyboard }],
+        links: [{ label: "Keyboard Converter repo", href: links.keyboard }],
       },
       {
         period: "2025",
@@ -317,7 +317,7 @@ export const translations: Record<Locale, Translation> = {
         summary:
           "Works out FIFO cost basis and portfolio performance from a CSV of trades.",
         tech: tech.stock,
-        links: [{ label: "View repo", href: links.stock }],
+        links: [{ label: "Stock tracker repo", href: links.stock }],
       },
     ],
     activityLabel: "GitHub activity",
@@ -451,7 +451,7 @@ export const translations: Record<Locale, Translation> = {
           "ทำงานแบบ Agile sprint แต่ละ milestone ส่งมอบ flow ที่ใช้งานได้ครบ (UI, API, ฐานข้อมูล)",
         ],
         tech: tech.openraan,
-        links: [{ label: "ดูเว็บจริง", href: links.openraan }],
+        links: [{ label: "เว็บ Openraan", href: links.openraan }],
       },
       {
         period: "2569",
@@ -463,7 +463,7 @@ export const translations: Record<Locale, Translation> = {
           "สร้าง CI/CD (GitHub Actions) ขึ้น Google Cloud แยก staging กับ production และ rollback อัตโนมัติเมื่อปล่อยเวอร์ชันไม่สำเร็จ",
         ],
         tech: tech.sgcu,
-        links: [{ label: "ดู repo", href: links.sgcu }],
+        links: [{ label: "repo ระบบหลังบ้านงาน CU", href: links.sgcu }],
       },
       {
         period: "2569 – ปัจจุบัน",
@@ -548,7 +548,7 @@ export const translations: Record<Locale, Translation> = {
         slug: "thai-typing",
         summary: "เว็บแอปฝึกพิมพ์คำศัพท์ภาษาไทย มีโหมดฟังเสียงแล้วพิมพ์",
         tech: tech.typing,
-        links: [{ label: "ดู repo", href: links.typing }],
+        links: [{ label: "repo ฝึกพิมพ์ภาษาไทย", href: links.typing }],
       },
       {
         period: "2568",
@@ -557,7 +557,7 @@ export const translations: Record<Locale, Translation> = {
         summary:
           "ส่วนขยาย Chrome ที่แก้ข้อความซึ่งพิมพ์โดยลืมเปลี่ยนภาษาแป้นพิมพ์",
         tech: tech.keyboard,
-        links: [{ label: "ดู repo", href: links.keyboard }],
+        links: [{ label: "repo Keyboard Converter", href: links.keyboard }],
       },
       {
         period: "2568",
@@ -566,7 +566,7 @@ export const translations: Record<Locale, Translation> = {
         summary:
           "คำนวณต้นทุนแบบ FIFO และผลตอบแทนพอร์ตจากไฟล์ CSV รายการซื้อขาย",
         tech: tech.stock,
-        links: [{ label: "ดู repo", href: links.stock }],
+        links: [{ label: "repo Stock tracker", href: links.stock }],
       },
     ],
     activityLabel: "กิจกรรมบน GitHub",
